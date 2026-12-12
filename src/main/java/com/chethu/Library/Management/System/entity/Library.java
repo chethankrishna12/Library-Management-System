@@ -16,7 +16,7 @@ public class Library {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	private String title;
-	private String	author;
+	private String author;
 	private BigDecimal price;
 	private String genre;
 	private String publishedYear;
