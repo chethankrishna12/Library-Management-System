@@ -20,6 +20,6 @@ public class Library {
 	private BigDecimal price;
 	private String genre;
 	private String publishedYear;
-	private boolean availabel;
+	private Boolean availabel;
 
 }
