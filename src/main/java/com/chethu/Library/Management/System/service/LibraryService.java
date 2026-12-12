@@ -50,6 +50,9 @@ public class LibraryService {
 			if (li.getTitle() != null) {
 				exist.setTitle(li.getTitle());
 			}
+			if(li.getAvailabel()!=null) {
+				exist.setAvailabel(li.getAvailabel());
+			}
 
 			return repo.save(exist);
 
