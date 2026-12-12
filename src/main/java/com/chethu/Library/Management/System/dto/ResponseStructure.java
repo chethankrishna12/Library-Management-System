@@ -1,5 +1,11 @@
 package com.chethu.Library.Management.System.dto;
 
-public class ResponseStructure {
+import lombok.Data;
+
+@Data
+public class ResponseStructure<T> {
+	private int status;
+	private String message;
+	private T data;
 
 }
