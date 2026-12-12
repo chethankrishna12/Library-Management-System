@@ -1,5 +1,30 @@
 package com.chethu.Library.Management.System.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.chethu.Library.Management.System.dto.ResponseStructure;
+import com.chethu.Library.Management.System.entity.Library;
+import com.chethu.Library.Management.System.service.LibraryService;
+
+@RestController
 public class LibraryController {
+	
+	@Autowired
+	LibraryService service;
+	
+	@PostMapping("/save")
+	public ResponseEntity<ResponseStructure<Library>> save(@RequestBody Library L) {
+		service.save(L);
+		ResponseStructure<Library> rs=new ResponseStructure<Library>();
+		rs.setStatus(HttpStatus.CREATED.value());
+		rs.setMessage("Data Saved Successfully");
+		rs.setData(L);
+		return new ResponseEntity<ResponseStructure<Library>>(rs,HttpStatus.CREATED);
+	}
 
 }
