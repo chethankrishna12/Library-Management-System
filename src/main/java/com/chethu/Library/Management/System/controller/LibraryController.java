@@ -42,4 +42,10 @@ public class LibraryController {
 	public Library findById(@PathVariable int id) {
 		return service.findById(id);
 	}
+	
+	@PostMapping("/update/{id}")
+	public Library update(@PathVariable int id, @RequestBody Library l) {
+		return service.update(id, l);
+		
+	}
 }
