@@ -1,5 +1,6 @@
 package com.chethu.Library.Management.System.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,7 +51,7 @@ public class LibraryService {
 			if (li.getTitle() != null) {
 				exist.setTitle(li.getTitle());
 			}
-			if(li.getAvailabel()!=null) {
+			if (li.getAvailabel() != null) {
 				exist.setAvailabel(li.getAvailabel());
 			}
 
@@ -72,4 +73,77 @@ public class LibraryService {
 			throw new RuntimeException("Library details at id: " + id + " Not Found");
 		}
 	}
+
+	public Library findByTitle(String title) {
+		Library lib = repo.findByTitle(title);
+		if (lib == null) {
+			throw new RuntimeException("No book found with title: " + title);
+		}
+		return lib;
+	}
+
+	public List<Library> findByTitleContaining(String title) {
+		List<Library> lib = repo.findByTitleContaining(title);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found with title containing: " + title);
+		}
+		return lib;
+	}
+
+	public Library findByAuthorIgnoreCase(String author) {
+		Library lib = repo.findByAuthorIgnoreCase(author);
+		if (lib == null) {
+			throw new RuntimeException("No books found for author: " + author);
+		}
+		return lib;
+	}
+
+	public List<Library> findByGenre(String genre) {
+		List<Library> lib = repo.findByGenre(genre);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found for genre: " + genre);
+		}
+		return lib;
+	}
+
+	public List<Library> findByAuthorAndGenre(String author, String genre) {
+		List<Library> lib = repo.findByAuthorAndGenre(author, genre);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found for author: " + author + " and genre: " + genre);
+		}
+		return lib;
+	}
+
+	public List<Library> findByPriceGreaterThan(BigDecimal price) {
+		List<Library> lib = repo.findByPriceGreaterThan(price);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found with price greater than: " + price);
+		}
+		return lib;
+	}
+
+	public List<Library> findByPriceBetween(BigDecimal minPrice, BigDecimal maxPrice) {
+		List<Library> lib = repo.findByPriceBetween(minPrice, maxPrice);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found with price between " + minPrice + " and " + maxPrice);
+		}
+		return lib;
+	}
+
+	public List<Library> findByAvailableTrue() {
+		List<Library> lib = repo.findByAvailabelTrue();
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No available books found");
+		}
+		return lib;
+	}
+
+	public List<Library> findBooksPublisheAfterYear(Integer year) {
+		List<Library> lib = repo.findBooksPublisheAfterYear(year);
+		if (lib.isEmpty()) {
+			throw new RuntimeException("No books found published after year: " + year);
+		}
+		return lib;
+	}
+
 }
