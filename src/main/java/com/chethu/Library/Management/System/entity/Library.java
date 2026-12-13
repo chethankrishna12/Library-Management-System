@@ -19,7 +19,7 @@ public class Library {
 	private String author;
 	private BigDecimal price;
 	private String genre;
-	private String publishedYear;
+	private Integer publishedYear;
 	private Boolean availabel;
 
 }
